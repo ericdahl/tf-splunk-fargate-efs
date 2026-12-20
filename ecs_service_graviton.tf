@@ -3,7 +3,7 @@ resource "aws_ecs_task_definition" "graviton" {
   family = "graviton-fargate"
 
   execution_role_arn = aws_iam_role.task_execution_graviton.arn
-  task_role_arn = aws_iam_role.task_graviton.arn
+  task_role_arn      = aws_iam_role.task_graviton.arn
 
   network_mode = "awsvpc"
   cpu          = 256
@@ -16,10 +16,10 @@ resource "aws_ecs_task_definition" "graviton" {
   container_definitions = jsonencode([
     {
       name : "graviton",
-#      image: "gcr.io/kuar-demo/kuard-arm64:blue"
-#      image : "arm64v8/busybox",
-      image: "public.ecr.aws/docker/library/busybox"
-      command:  ["sh", "-c", "while true; do date; sleep 5; done"],
+      #      image: "gcr.io/kuar-demo/kuard-arm64:blue"
+      #      image : "arm64v8/busybox",
+      image : "public.ecr.aws/docker/library/busybox"
+      command : ["sh", "-c", "while true; do date; sleep 5; done"],
       logConfiguration : {
         logDriver : "awsfirelens",
         options : {
@@ -31,7 +31,7 @@ resource "aws_ecs_task_definition" "graviton" {
     },
     {
       name : "firelens",
-      image: "public.ecr.aws/aws-observability/aws-for-fluent-bit:latest",
+      image : "public.ecr.aws/aws-observability/aws-for-fluent-bit:latest",
       user : "0",
       firelensConfiguration : {
         "type" : "fluentbit"
@@ -42,10 +42,10 @@ resource "aws_ecs_task_definition" "graviton" {
 
 
 resource "aws_ecs_service" "graviton" {
-  name             = "graviton"
-  cluster          = aws_ecs_cluster.cluster.name
-  task_definition  = aws_ecs_task_definition.graviton.arn
-  desired_count    = 1
+  name                   = "graviton"
+  cluster                = aws_ecs_cluster.cluster.name
+  task_definition        = aws_ecs_task_definition.graviton.arn
+  desired_count          = 1
   enable_execute_command = true
 
 

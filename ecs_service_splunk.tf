@@ -6,7 +6,7 @@ resource "aws_ecs_task_definition" "splunk" {
   memory       = 10240
 
   execution_role_arn = aws_iam_role.task_execution_splunk.arn
-  task_role_arn = aws_iam_role.task_splunk.arn
+  task_role_arn      = aws_iam_role.task_splunk.arn
 
   volume {
     name = "opt-splunk"
@@ -94,10 +94,10 @@ resource "aws_security_group_rule" "splunk_ingress_8000_hec" {
 
 resource "aws_ecs_service" "splunk" {
 
-  name            = "splunk"
-  cluster         = aws_ecs_cluster.cluster.name
-  task_definition = aws_ecs_task_definition.splunk.arn
-  desired_count   = 1
+  name                   = "splunk"
+  cluster                = aws_ecs_cluster.cluster.name
+  task_definition        = aws_ecs_task_definition.splunk.arn
+  desired_count          = 1
   enable_execute_command = true
 
   network_configuration {

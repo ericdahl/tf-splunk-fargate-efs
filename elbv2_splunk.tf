@@ -117,8 +117,8 @@ resource "aws_security_group_rule" "splunk_alb_ingress_hec_cloudfront" {
   type              = "ingress"
   protocol          = "tcp"
   # hack - ideally there's be a rule for 80-80 and 8080-8080 but was hitting max Rules per SG
-  from_port         = 80
-  to_port           = 8088
+  from_port = 80
+  to_port   = 8088
 
   prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront_origin_facing.id]
 

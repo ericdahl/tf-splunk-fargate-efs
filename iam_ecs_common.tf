@@ -23,6 +23,6 @@ data "aws_iam_policy_document" "ecs_task_exec_command" {
 }
 
 resource "aws_iam_policy" "ecs_task_exec_command" {
-  name = "ecs-task-execute-command"
+  name   = "ecs-task-execute-command"
   policy = data.aws_iam_policy_document.ecs_task_exec_command.json
 }
