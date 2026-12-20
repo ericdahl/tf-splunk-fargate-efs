@@ -34,7 +34,7 @@ resource "aws_ecs_cluster_capacity_providers" "example" {
 }
 
 locals {
-  name = data.aws_default_tags.default.tags["Name"]
+  name                 = data.aws_default_tags.default.tags["Name"]
   splunk_hec_token_ack = "11111111-1111-1111-1111-111111111111"
 
 

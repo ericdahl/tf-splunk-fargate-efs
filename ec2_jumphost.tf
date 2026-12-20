@@ -32,7 +32,7 @@ data "aws_iam_policy_document" "ec2_assume" {
   statement {
     effect = "Allow"
     principals {
-      type = "Service"
+      type        = "Service"
       identifiers = ["ec2.amazonaws.com"]
     }
     actions = ["sts:AssumeRole"]
@@ -40,12 +40,12 @@ data "aws_iam_policy_document" "ec2_assume" {
 }
 
 resource "aws_iam_role" "jumphost" {
-  name        = "${local.name}-jumphost"
+  name               = "${local.name}-jumphost"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
 }
 
 resource "aws_iam_role_policy_attachment" "jumphost_ssm" {
-  role      = aws_iam_role.jumphost.name
+  role       = aws_iam_role.jumphost.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
